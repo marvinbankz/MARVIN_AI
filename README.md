@@ -50,11 +50,13 @@ Build the Windows app:
 
 The portable app is written to `dist\MARVIN_AI`. If Inno Setup is installed and `ISCC.exe` is on `PATH`, the script also creates `dist\installer\MARVIN_AI_Setup.exe`. The voice model is included in the build only when it has been downloaded first. Run `dist\MARVIN_AI\MARVIN_AI.exe --self-test` to check the packaged speech model and local audio dependencies.
 
-## Free web deployment
+## Web deployment (Render or Vercel)
 
-The web app can run on Vercel with Supabase Auth and Postgres. Create a Vercel
-project from this repository and a Supabase project, then configure these Vercel
-environment variables:
+The web app uses Supabase Auth and Postgres. To deploy with Render, create a
+Supabase project, then create a Render Blueprint from this repository's
+`render.yaml`. Render will prompt for the environment variables marked
+`sync: false`. For Vercel, create a project from this repository and configure
+the same server-side variables:
 
 - `SUPABASE_URL`: Supabase project URL.
 - `SUPABASE_ANON_KEY`: Supabase publishable/anon key.
@@ -62,13 +64,16 @@ environment variables:
   pooler URL.
 - `GEMINI_API_KEY` (optional): enables Gemini; without it, the app stays in demo
   mode. If set, all users share this key and its usage may incur charges.
+- `GEMINI_MODEL` (optional): defaults to `gemini-2.5-flash`.
 
 The app creates its private database schema during startup. Enable email/password
 sign-up in Supabase Auth. The browser client uses the public anon key; keep the
-database connection string and Gemini key server-side only.
+database connection string and Gemini key server-side only. Enter secret values
+in the hosting provider's environment settings; never commit them to GitHub or
+put them in frontend code.
 For $0 AI usage, leave `GEMINI_API_KEY` unset; demo replies will be used.
 New accounts are private to each Supabase user. Configure Supabase's **Site URL**
-to `https://app.marvinai.com` after Vercel provisions the custom domain.
+to the deployed HTTPS app URL after the first deployment.
 
 To keep existing desktop history, sign up in the deployed app, then copy that
 account's UUID from Supabase **Authentication > Users**. In PowerShell, set
@@ -81,15 +86,11 @@ account's UUID from Supabase **Authentication > Users**. In PowerShell, set
 The import is recorded and the same database cannot be imported twice for that
 account. The desktop database is not modified by web deployment.
 
-After the first Vercel deploy, add `app.marvinai.com` under the project’s
-**Settings > Domains**. Create only the DNS record Vercel displays in the
-NameBright DNS panel; Vercel may ask for a CNAME for the `app` host. Wait until
-Vercel verifies the domain and provisions HTTPS.
+For a custom domain on Vercel, add it under the project's **Settings > Domains**
+and follow the DNS records Vercel provides.
 
-The Vercel Hobby and Supabase Free tiers have usage limits. Supabase pauses
-free projects after one week of inactivity, so the first visit after a long
-break may need a moment while it resumes. The domain registration, domain
-renewal, and any Gemini API usage are separate from free hosting.
+Hosting and Supabase plans have usage limits. Check provider pricing and limits;
+Gemini API usage and domain registration or renewal may incur separate charges.
 
 ## Android
 MARVIN AI includes a responsive PWA and FastAPI backend that can be installed on Android and packaged as a Trusted Web Activity.
