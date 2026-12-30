@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <title>MARVIN AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <section class="auth-panel" id="authPanel">
+    <div class="auth-card">
+      <span class="brand-mark">M</span>
+      <h1>MARVIN AI</h1>
+      <p id="authMessage">Sign in or create an account to continue.</p>
+      <form id="authForm">
+        <label>Email
+          <input id="authEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input id="authPassword" type="password" autocomplete="current-password"
+            minlength="8" required>
+        </label>
+        <button class="primary" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <button class="secondary" id="authToggle" type="button">
+        Create an account
+      </button>
+    </div>
+  </section>
+
+  <aside class="sidebar" id="sidebar" hidden>
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span>MARVIN</span>
+    </div>
+    <button class="new-chat" id="newChat" type="button">+ New chat</button>
+    <div class="recent-heading">Recent</div>
+    <div class="recent" id="recent"></div>
+    <button class="profile-card" id="openProfile" type="button">
+      <span class="avatar" id="avatar">M</span>
+      <span id="profileName">{{ name or "Personal profile" }}</span>
+    </button>
+    <button class="settings-button" id="openSettings" type="button">Settings</button>
+    <button class="settings-button" id="signOut" type="button">Sign out</button>
+  </aside>
+
+  <main class="main" id="main" hidden>
+    <header class="header">
+      <strong>MARVIN AI</strong>
+      <span class="status" id="status">Connecting...</span>
+    </header>
+
+    <section class="chat" id="chat" aria-live="polite"></section>
+
+    <form class="composer" id="chatForm">
+      <div class="composer-box">
+        <textarea id="message" rows="1" placeholder="Ask MARVIN..." aria-label="Message"></textarea>
+        <button class="send" type="submit" aria-label="Send">↑</button>
+      </div>
+      <p>MARVIN can make mistakes. Check important information.</p>
+    </form>
+  </main>
+
+  <dialog id="profileDialog">
+    <form method="dialog" id="profileForm">
+      <h2>Personal profile</h2>
+      <p>Your profile is private to your account.</p>
+      <label>Display name
+        <input id="profileNameInput" autocomplete="name">
+      </label>
+      <label>Favourite sport
+        <input id="sportInput" autocomplete="off">
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" type="button" class="secondary" id="closeProfile">Cancel</button>
+        <button value="save" type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <div class="settings-card">
+        <strong>AI connection</strong>
+        <p id="settingsStatus">Checking service...</p>
+      </div>
+      <label>Appearance
+        <select id="themeSelect">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button value="close" type="button" class="primary" id="closeSettings">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

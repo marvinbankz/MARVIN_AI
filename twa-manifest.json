@@ -1,0 +1,15 @@
+{
+  "packageId": "com.marvinai.assistant",
+  "host": "app.marvinai.com",
+  "name": "MARVIN AI",
+  "launcherName": "MARVIN",
+  "display": "standalone",
+  "themeColor": "#111318",
+  "navigationColor": "#111318",
+  "backgroundColor": "#111318",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "webManifestUrl": "https://app.marvinai.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {}
+}

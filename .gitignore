@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.vercel/
+build/
+dist/
+models/
+marvin_ai.db
+marvin_web.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
